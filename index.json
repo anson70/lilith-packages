@@ -8,29 +8,29 @@
    "version": "8",
    "about": "The platform itself",
    "file": "Lilith-muOS-brickpro-8.muxapp",
-   "size": 2248843,
-   "sha256": "84756d46d84689d50f70a860bc19ba3158832f45dc16490028563ed3e8f919fc"
+   "size": 2249054,
+   "sha256": "568a92f2158d94cd6df06eb857c12389316109f27e75ce50ff00096b9a56da7c"
   },
   {
    "id": "apsis",
    "kind": "lcl",
    "name": "Apsis",
-   "version": "0.6.1",
+   "version": "0.6.2",
    "about": "24 engines, two rings of notes",
-   "file": "apsis-0.6.1.lcl",
-   "size": 669586,
-   "sha256": "9f3d53faae7eb54e8da1652794de843184b9e3e41c1739c620db6251f40c8e94"
+   "file": "apsis-0.6.2.lcl",
+   "size": 669823,
+   "sha256": "8542f02e33d65ba642bb3c986c750ac621ac3a5e4a54813136f91710232e46e3"
   },
   {
    "id": "metonic",
    "kind": "lcl",
    "name": "Metonic",
-   "version": "0.3.0",
+   "version": "0.3.1",
    "about": "Five tracks of loops: four engines and pads",
-   "file": "metonic-0.3.0.lcl",
+   "file": "metonic-0.3.1.lcl",
    "was": "orrery",
-   "size": 3251581,
-   "sha256": "bfc220f486ea16e2d08fe47ee191a3a36dc90d489961266e7913504a5752c82a"
+   "size": 3253835,
+   "sha256": "50d2edcc2eb70a018b578a552fa74197e0713d48b1d51529d1a4412a85d0cb60"
   },
   {
    "id": "sampler",
@@ -40,7 +40,7 @@
    "about": "WAVs on pads, chopped by themselves",
    "file": "sampler-0.3.1.lcl",
    "size": 1451442,
-   "sha256": "b2d524010d7a4111a56ea8a5bdfc080060d958436be3e96837b82b0fa7d84306"
+   "sha256": "d086f368e64c2ab051a0dec61ec2ebb7899167ed5731c002c18bd2b281a77517"
   }
  ]
 }
