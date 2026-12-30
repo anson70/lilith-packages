@@ -1,5 +1,0 @@
-gain 0.50
-attack 0.002
-release 0.10
-cutoff 1800
-space 0.08

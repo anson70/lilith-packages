@@ -4,7 +4,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <meta charset="utf-8">
 <title>Lilith Brick Pro 模擬器</title>
-<meta name="description" content="Browser simulator of a handheld game device with two sticks, a D-pad and shoulder buttons that runs four music programs: the APSIS synthesizer, the ORRERY loop sequencer, a pad sampler and a melody player. Played by touch on a phone, with a keyboard or with a gamepad. A dark device body with a 4:3 screen on top and controls below.">
+<meta name="description" content="Browser simulator of a handheld game device with two sticks, a D-pad and shoulder buttons that runs three music programs: the APSIS synthesizer, the ORRERY loop sequencer and a pad sampler. Played by touch on a phone, with a keyboard or with a gamepad. A dark device body with a 4:3 screen on top and controls below.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <style>
 :root{color-scheme:dark;--body:#2a2031;--deep:#18111e;--key:#3d3046;--edge:#574664;--ink:#f1e8d8;--dim:#b3a3ba;--hot:#ff6236}
@@ -65,7 +65,7 @@ canvas{display:block;width:100%;height:100%}
 <body>
 <main id="device">
  <nav id="top">
-  <button data-app="apsis" aria-pressed="true">APSIS</button><button data-app="orrery" aria-pressed="false">ORRERY</button><button data-app="sampler" aria-pressed="false">Sampler</button><button data-app="melody" aria-pressed="false">Melody</button>
+  <button data-app="apsis" aria-pressed="true">APSIS</button><button data-app="orrery" aria-pressed="false">ORRERY</button><button data-app="sampler" aria-pressed="false">Sampler</button>
   <span class="gap"></span><button id="wav">WAV</button><button id="ask">說明</button>
   <input id="files" type="file" accept=".wav,audio/wav,audio/x-wav" multiple hidden>
  </nav>
