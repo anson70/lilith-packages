@@ -6,7 +6,7 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 |---|---|---|---|
 | Lilith | 8 | The platform itself | [Lilith-muOS-brickpro-8.muxapp](Lilith-muOS-brickpro-8.muxapp) |
 | Apsis | 0.6.1 | 24 engines, two rings of notes | [apsis-0.6.1.lcl](apsis-0.6.1.lcl) |
-| Metonic | 0.2.1 | Five tracks of loops: four engines and pads | [metonic-0.2.1.lcl](metonic-0.2.1.lcl) |
+| Metonic | 0.3.0 | Five tracks of loops: four engines and pads | [metonic-0.3.0.lcl](metonic-0.3.0.lcl) |
 | Sampler | 0.3.1 | WAVs on pads, chopped by themselves | [sampler-0.3.1.lcl](sampler-0.3.1.lcl) |
 
 ## Try it in the browser
