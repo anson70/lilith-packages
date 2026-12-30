@@ -31,7 +31,7 @@ for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri
 
 /* ---------------------------------------------------------------- files: in memory, and /data and /samples in this browser */
 const dir = (o = {}) => new Directory(new Map(Object.entries(o)));
-const root = new PreopenDirectory('/', new Map([['data', dir({ apsis: dir(), sampler: dir(), orrery: dir() })], ['samples', dir()], ['assets', dir()]]));
+const root = new PreopenDirectory('/', new Map([['data', dir({ apsis: dir(), sampler: dir(), metonic: dir() })], ['samples', dir()], ['assets', dir()]]));
 const top_ = (name) => root.dir.contents.get(name);
 const flat = (d, at = '', out = {}) => { for (const [n, e] of d.contents) if (e.contents) { out[at + n + '/'] = null; flat(e, at + n + '/', out); } else out[at + n] = e.data; return out; };
 function put(d, path, data) {
