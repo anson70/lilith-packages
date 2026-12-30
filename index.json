@@ -1,0 +1,45 @@
+{
+ "index": 1,
+ "packages": [
+  {
+   "id": "lilith",
+   "kind": "app",
+   "name": "Lilith",
+   "version": "6",
+   "about": "The platform itself",
+   "file": "Lilith-muOS-brickpro-6.muxapp",
+   "size": 5235034,
+   "sha256": "f48ceb52ca67f1050e732a9b24a4a559162cc626986421a7ba37fc01320e7649"
+  },
+  {
+   "id": "apsis",
+   "kind": "lcl",
+   "name": "Apsis",
+   "version": "0.6.0",
+   "about": "24 engines, two rings of notes",
+   "file": "apsis-0.6.0.lcl",
+   "size": 667186,
+   "sha256": "018968930b2960ada37abe1f3a4ac8505519aa49c2bfc6334b77744b0cf75bf3"
+  },
+  {
+   "id": "sampler",
+   "kind": "lcl",
+   "name": "Sampler",
+   "version": "0.3.1",
+   "about": "WAVs on pads, chopped by themselves",
+   "file": "sampler-0.3.1.lcl",
+   "size": 1451442,
+   "sha256": "b43a0866ad0abd5db2cd0b2ac6c468c5661cc60ab0a6704f94d5ad8456303ba4"
+  },
+  {
+   "id": "melody",
+   "kind": "lcl",
+   "name": "Melody",
+   "version": "0.1.4",
+   "about": "Eight buttons, one scale, any WAV",
+   "file": "melody-0.1.4.lcl",
+   "size": 3663379,
+   "sha256": "ae836466532c11494438f34dbae90f61b6888dec7faf6f925b31341fed46dc72"
+  }
+ ]
+}

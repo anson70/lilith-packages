@@ -1,0 +1,5 @@
+gain 0.26
+attack 0.160
+release 0.60
+cutoff 3200
+space 0.60
