@@ -6,6 +6,7 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 |---|---|---|---|
 | Lilith | 6 | The platform itself | [Lilith-muOS-brickpro-6.muxapp](Lilith-muOS-brickpro-6.muxapp) |
 | Apsis | 0.6.0 | 24 engines, two rings of notes | [apsis-0.6.0.lcl](apsis-0.6.0.lcl) |
+| Orrery | 0.1.0 | Five tracks of loops: four engines and pads | [orrery-0.1.0.lcl](orrery-0.1.0.lcl) |
 | Sampler | 0.3.1 | WAVs on pads, chopped by themselves | [sampler-0.3.1.lcl](sampler-0.3.1.lcl) |
 | Melody | 0.1.4 | Eight buttons, one scale, any WAV | [melody-0.1.4.lcl](melody-0.1.4.lcl) |
 
@@ -26,8 +27,8 @@ A `.lcl` can also be copied to `ROMS/Lilith` by hand.
 
 ## Licences and source
 
-* APSIS is GPL-3.0-only. It stands on Clipper's engines (GPL-3.0-only, with parts under other licences) and the vocal core of
-  CHIMERA (MIT). Its complete source, with the scripts that build it for the device and for the browser, is [apsis-0.6.0-source.zip](apsis-0.6.0-source.zip).
+* APSIS and ORRERY are GPL-3.0-only. ORRERY plays APSIS's engines. APSIS stands on Clipper's engines (GPL-3.0-only, with parts under other licences) and the vocal core of
+  CHIMERA (MIT). The complete source of both, with the scripts that build it for the device and for the browser, is [apsis-0.6.0-source.zip](apsis-0.6.0-source.zip).
 * Lilith's launcher is GPL-3.0-or-later.
 * The browser version uses [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) (MIT or Apache-2.0).
 * Sampler, Melody and the shared code are Apache-2.0 and MIT.

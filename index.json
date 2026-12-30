@@ -8,8 +8,8 @@
    "version": "6",
    "about": "The platform itself",
    "file": "Lilith-muOS-brickpro-6.muxapp",
-   "size": 5235034,
-   "sha256": "f48ceb52ca67f1050e732a9b24a4a559162cc626986421a7ba37fc01320e7649"
+   "size": 5235036,
+   "sha256": "aa425b5896cc66d0bd38cc93a52a1f0d2f958005c4f1106a458afc6049aa2ba2"
   },
   {
    "id": "apsis",
@@ -18,8 +18,18 @@
    "version": "0.6.0",
    "about": "24 engines, two rings of notes",
    "file": "apsis-0.6.0.lcl",
-   "size": 667186,
-   "sha256": "018968930b2960ada37abe1f3a4ac8505519aa49c2bfc6334b77744b0cf75bf3"
+   "size": 668795,
+   "sha256": "3dee7b849bf5da57fff1da04e76d32198b298b36275b40acf67bad382ad72bf0"
+  },
+  {
+   "id": "orrery",
+   "kind": "lcl",
+   "name": "Orrery",
+   "version": "0.1.0",
+   "about": "Five tracks of loops: four engines and pads",
+   "file": "orrery-0.1.0.lcl",
+   "size": 3214589,
+   "sha256": "e17bd28c6b18895200a823328939445277217cc810b256028191381327a2fa87"
   },
   {
    "id": "sampler",
@@ -29,7 +39,7 @@
    "about": "WAVs on pads, chopped by themselves",
    "file": "sampler-0.3.1.lcl",
    "size": 1451442,
-   "sha256": "b43a0866ad0abd5db2cd0b2ac6c468c5661cc60ab0a6704f94d5ad8456303ba4"
+   "sha256": "ff1c0e7dd760c10170786890995a53ae10d91df18ab8dd5a32486a69519a4b6b"
   },
   {
    "id": "melody",
@@ -39,7 +49,7 @@
    "about": "Eight buttons, one scale, any WAV",
    "file": "melody-0.1.4.lcl",
    "size": 3663379,
-   "sha256": "ae836466532c11494438f34dbae90f61b6888dec7faf6f925b31341fed46dc72"
+   "sha256": "dec0ce33b0ba8c8e6092c70a03437ea23bfa91cf1166516704e20e622052d836"
   }
  ]
 }

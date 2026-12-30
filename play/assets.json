@@ -41,5 +41,17 @@
   "samples/Rim.wav",
   "samples/Snare.wav",
   "samples/Tom.wav"
+ ],
+ "orrery": [
+  "kit/Bass C.wav",
+  "kit/Chord Cm7.wav",
+  "kit/Clap.wav",
+  "kit/Drum loop 96.wav",
+  "kit/Hat closed.wav",
+  "kit/Hat open.wav",
+  "kit/Kick.wav",
+  "kit/Rim.wav",
+  "kit/Snare.wav",
+  "kit/Tom.wav"
  ]
 }
