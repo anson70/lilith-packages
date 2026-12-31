@@ -25,12 +25,12 @@
    "id": "metonic",
    "kind": "lcl",
    "name": "METONIC",
-   "version": "0.7.8",
+   "version": "0.7.9",
    "about": "Five tracks of loops: four engines and pads",
-   "file": "metonic-0.7.8.lcl",
+   "file": "metonic-0.7.9.lcl",
    "was": "orrery",
-   "size": 4365555,
-   "sha256": "891e4fe30f13710e0c34dd807183c09705508cf49b42eced6dc01f821543a09e"
+   "size": 4340484,
+   "sha256": "9dd68c61f8374f3df52c79395b4f8f84c2f29b9b788217e394a5a80a728c423c"
   },
   {
    "id": "tagsam",
