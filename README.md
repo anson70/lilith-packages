@@ -4,11 +4,11 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 
 | | Version | | File |
 |---|---|---|---|
-| LILITH | 11 | The platform itself | [Lilith-muOS-brickpro-11.muxapp](Lilith-muOS-brickpro-11.muxapp) |
-| APSIS | 0.9.3 | 24 engines, two rings of notes | [apsis-0.9.3.lcl](apsis-0.9.3.lcl) |
-| METONIC | 0.7.7 | Five tracks of loops: four engines and pads | [metonic-0.7.7.lcl](metonic-0.7.7.lcl) |
-| TAGSAM | 0.1.3 | Get a sound, cut it by ear, play the pieces | [tagsam-0.1.3.lcl](tagsam-0.1.3.lcl) |
-| ROTA | 0.7.0 | A music player that you hold and turn | [rota-0.7.0.lcl](rota-0.7.0.lcl) |
+| LILITH | 12 | The platform itself | [Lilith-muOS-brickpro-12.muxapp](Lilith-muOS-brickpro-12.muxapp) |
+| APSIS | 0.9.4 | 24 engines, two rings of notes | [apsis-0.9.4.lcl](apsis-0.9.4.lcl) |
+| METONIC | 0.7.8 | Five tracks of loops: four engines and pads | [metonic-0.7.8.lcl](metonic-0.7.8.lcl) |
+| TAGSAM | 0.3.1 | Get a sound, cut it by ear, play the pieces | [tagsam-0.3.1.lcl](tagsam-0.3.1.lcl) |
+| ROTA | 0.7.1 | A music player that you hold and turn | [rota-0.7.1.lcl](rota-0.7.1.lcl) |
 
 ## Try it in the browser
 
@@ -17,7 +17,7 @@ works too. Settings stay in your browser.
 
 ## Install
 
-1. Copy [Lilith-muOS-brickpro-11.muxapp](Lilith-muOS-brickpro-11.muxapp) to the folder `ARCHIVE` of the card and install it with the Archive Manager of MustardOS.
+1. Copy [Lilith-muOS-brickpro-12.muxapp](Lilith-muOS-brickpro-12.muxapp) to the folder `ARCHIVE` of the card and install it with the Archive Manager of MustardOS.
 2. Start Lilith from Applications and press **X**. The page GET lists what can be loaded over Wi-Fi; **A** loads it.
 
 Later versions, of Lilith too, come through the same page. Settings, sounds and projects stay. Every file is checked against
@@ -28,7 +28,7 @@ A `.lcl` can also be copied to `ROMS/Lilith` by hand.
 ## Licences and source
 
 * APSIS and METONIC are GPL-3.0-only. METONIC plays APSIS's engines. APSIS stands on Clipper's engines (GPL-3.0-only, with parts under other licences) and the vocal core of
-  CHIMERA (MIT). The complete source of both, with the scripts that build it for the device and for the browser, is [apsis-0.9.3-source.zip](apsis-0.9.3-source.zip).
+  CHIMERA (MIT). The complete source of both, with the scripts that build it for the device and for the browser, is [apsis-0.9.4-source.zip](apsis-0.9.4-source.zip).
 * Lilith's launcher is GPL-3.0-or-later.
 * The browser version uses [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) (MIT or Apache-2.0).
 * TAGSAM and the shared code are Apache-2.0 and MIT.

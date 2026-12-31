@@ -5,54 +5,54 @@
    "id": "lilith",
    "kind": "app",
    "name": "LILITH",
-   "version": "11",
+   "version": "12",
    "about": "The platform itself",
-   "file": "Lilith-muOS-brickpro-11.muxapp",
-   "size": 2514369,
-   "sha256": "dd3c7ea503b7a17ab60d51e06f753c7ef9cc1f0c15ccbddd7405e05b7056e8d5"
+   "file": "Lilith-muOS-brickpro-12.muxapp",
+   "size": 2556040,
+   "sha256": "3defb937333d0c919e157d24067bab14bce48165a327d67b246dadce838773c8"
   },
   {
    "id": "apsis",
    "kind": "lcl",
    "name": "APSIS",
-   "version": "0.9.3",
+   "version": "0.9.4",
    "about": "24 engines, two rings of notes",
-   "file": "apsis-0.9.3.lcl",
-   "size": 799996,
-   "sha256": "09651f00ce609eb5804343cb48b53b8e117a57d29c8e00c9a21487cb3dcd5f40"
+   "file": "apsis-0.9.4.lcl",
+   "size": 821298,
+   "sha256": "0a674774daccb2abf43baee0813aa9461f7bbdb4056337afc32389ea8ae0c1e3"
   },
   {
    "id": "metonic",
    "kind": "lcl",
    "name": "METONIC",
-   "version": "0.7.7",
+   "version": "0.7.8",
    "about": "Five tracks of loops: four engines and pads",
-   "file": "metonic-0.7.7.lcl",
+   "file": "metonic-0.7.8.lcl",
    "was": "orrery",
-   "size": 4290642,
-   "sha256": "3c3aab8cfd9f205464947f51eb4f9f1beb96fc53ce7fbfc8f5b9a82521eb6bc8"
+   "size": 4365555,
+   "sha256": "891e4fe30f13710e0c34dd807183c09705508cf49b42eced6dc01f821543a09e"
   },
   {
    "id": "tagsam",
    "kind": "lcl",
    "name": "TAGSAM",
-   "version": "0.1.3",
+   "version": "0.3.1",
    "about": "Get a sound, cut it by ear, play the pieces",
-   "file": "tagsam-0.1.3.lcl",
+   "file": "tagsam-0.3.1.lcl",
    "was": "sampler",
-   "size": 1534345,
-   "sha256": "4126d9dd95000aebc1fbd0f9d53973edfc54f4c42a81d57c5a4bb39fc2596364"
+   "size": 1553636,
+   "sha256": "a6437462f5374444cb1e05bc5ae7a0211c7c151477f7566450a14a387b37851e"
   },
   {
    "id": "rota",
    "kind": "lcl",
    "name": "ROTA",
-   "version": "0.7.0",
+   "version": "0.7.1",
    "about": "A music player that you hold and turn",
-   "file": "rota-0.7.0.lcl",
+   "file": "rota-0.7.1.lcl",
    "was": "harmonic",
-   "size": 4359120,
-   "sha256": "9ab82bc5f1a1f03a75c56ab4c6f1fe4b7d3fcad9bd909c50878ee15f372d8cb7"
+   "size": 4371935,
+   "sha256": "94615c7338128c13cb02e69169d5d09b00b4a0bab166d0da07ac00e3eebc65c0"
   }
  ]
 }
