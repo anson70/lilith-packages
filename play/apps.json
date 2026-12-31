@@ -1,0 +1,38 @@
+[
+ {
+  "id": "apsis",
+  "label": "APSIS",
+  "version": "0.8.3",
+  "order": 1
+ },
+ {
+  "id": "metonic",
+  "label": "METONIC",
+  "version": "0.7.0",
+  "order": 2
+ },
+ {
+  "id": "sampler",
+  "label": "Sampler",
+  "version": "0.3.1",
+  "order": 3,
+  "files": {
+   "label": "WAV",
+   "accept": ".wav,audio/wav,audio/x-wav",
+   "to": "samples",
+   "said": "在 Sampler 的 SAMPLES 清單裡。"
+  }
+ },
+ {
+  "id": "harmonic",
+  "label": "HARMONIC",
+  "version": "0.1.1",
+  "order": 4,
+  "files": {
+   "label": "FLAC",
+   "accept": ".flac,.wav,audio/flac,audio/wav",
+   "to": "music",
+   "said": "到 FILES 按 B 回上一層，選 MUSIC。"
+  }
+ }
+]

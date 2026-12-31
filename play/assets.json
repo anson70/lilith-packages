@@ -1,15 +1,9 @@
 {
- "sampler": [
-  "samples/Bass C.wav",
-  "samples/Chord Cm7.wav",
-  "samples/Clap.wav",
-  "samples/Drum loop 96.wav",
-  "samples/Hat closed.wav",
-  "samples/Hat open.wav",
-  "samples/Kick.wav",
-  "samples/Rim.wav",
-  "samples/Snare.wav",
-  "samples/Tom.wav"
+ "harmonic": [
+  "fonts/NotoSansKR-part.ttf",
+  "fonts/NotoSansSC-part.ttf",
+  "fonts/NotoSansTC-part.ttf",
+  "music/demo.flac"
  ],
  "metonic": [
   "acoustic/Clap.wav",
@@ -37,5 +31,17 @@
   "kit/Rim.wav",
   "kit/Snare.wav",
   "kit/Tom.wav"
+ ],
+ "sampler": [
+  "samples/Bass C.wav",
+  "samples/Chord Cm7.wav",
+  "samples/Clap.wav",
+  "samples/Drum loop 96.wav",
+  "samples/Hat closed.wav",
+  "samples/Hat open.wav",
+  "samples/Kick.wav",
+  "samples/Rim.wav",
+  "samples/Snare.wav",
+  "samples/Tom.wav"
  ]
 }

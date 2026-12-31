@@ -14,6 +14,7 @@ gl.attachShader(program, shader(gl.VERTEX_SHADER, `attribute vec2 at,uv;attribut
 void main(){q=uv;k=kind;c=colour;gl_Position=vec4(at.x/512.-1.,1.-at.y/384.,0.,1.);}`));
 gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 q;varying vec3 k;varying lowp vec4 c;uniform sampler2D atlas;
 void main(){float a=1.,d=length(q);
+if(k.x>4.5){vec4 t=texture2D(atlas,q);gl_FragColor=vec4(t.rgb*c.rgb,t.a*c.a);return;}
 if(k.x>3.5)a=clamp(k.y-abs(q.y)+.5,0.,1.);
 else if(k.x>2.5){a=max(1.-d,0.);a*=a;}
 else if(k.x>1.5){a=clamp(k.y-d+.5,0.,1.);if(k.z>0.)a*=clamp(d-(k.y-k.z)+.5,0.,1.);}
@@ -25,13 +26,22 @@ gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
 [[2, 0], [2, 8], [3, 16]].forEach(([n, at], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, at); });
 gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 4, gl.UNSIGNED_BYTE, true, 32, 28);
 gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
-for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.LINEAR);
+const texture = () => {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
+  for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.LINEAR);
+  return t;
+};
+const letters = texture();
 
-/* ---------------------------------------------------------------- files: in memory, and /data and /samples in this browser */
+/* ---------------------------------------------------------------- programs: apps.json is made from the web.json of every Lilin (WB8) */
+const APPS = await (await fetch('apps.json')).json();
+for (const a of APPS) { const b = document.createElement('button'); b.dataset.app = a.id; b.textContent = a.label; b.title = a.version; $('apps').append(b); }
+
+/* ---------------------------------------------------------------- files: in memory, and /data, /samples and /music in this browser */
 const dir = (o = {}) => new Directory(new Map(Object.entries(o)));
-const root = new PreopenDirectory('/', new Map([['data', dir({ apsis: dir(), sampler: dir(), metonic: dir() })], ['samples', dir()], ['assets', dir()]]));
+const root = new PreopenDirectory('/', new Map([['data', dir(Object.fromEntries(APPS.map((a) => [a.id, dir()])))], ['samples', dir()], ['music', dir()], ['assets', dir()]]));
 const top_ = (name) => root.dir.contents.get(name);
 const flat = (d, at = '', out = {}) => { for (const [n, e] of d.contents) if (e.contents) { out[at + n + '/'] = null; flat(e, at + n + '/', out); } else out[at + n] = e.data; return out; };
 function put(d, path, data) {
@@ -41,16 +51,17 @@ function put(d, path, data) {
 }
 const db = () => new Promise((yes, no) => { const r = indexedDB.open('lilith-brickpro', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => yes(r.result); r.onerror = () => no(r.error); });
 const done = (r) => new Promise((yes, no) => { r.onsuccess = () => yes(r.result); r.onerror = () => no(r.error); });
-let dirty = false, saving = false;
+let dirty = false, saving = false, songs = false;           /* songs: /music has changed; it is large and written only then */
 async function keep() {
-  if (!dirty || saving) return;
-  dirty = false; saving = true;
-  try { const s = (await db()).transaction('files', 'readwrite').objectStore('files'); for (const n of ['data', 'samples']) await done(s.put(flat(top_(n)), n)); }
-  catch (e) { if (!keep.told) say('這個瀏覽器不能存檔，重新整理後設定會不見。'); keep.told = true; }
+  if (!(dirty || songs) || saving) return;
+  const what = [...(dirty ? ['data', 'samples'] : []), ...(songs ? ['music'] : [])];
+  dirty = songs = false; saving = true;
+  try { const s = (await db()).transaction('files', 'readwrite').objectStore('files'); for (const n of what) await done(s.put(flat(top_(n)), n)); }
+  catch (e) { if (!keep.told) say(what.includes('music') ? '歌曲太大，這個瀏覽器存不下，重新整理後要再選一次。' : '這個瀏覽器不能存檔，重新整理後設定會不見。'); keep.told = true; }
   saving = false;
 }
 async function recall() {
-  try { const s = (await db()).transaction('files').objectStore('files'); for (const n of ['data', 'samples']) for (const [p, d] of Object.entries((await done(s.get(n))) || {})) put(top_(n), p, d); } catch (e) { /* a fresh start */ }
+  try { const s = (await db()).transaction('files').objectStore('files'); for (const n of ['data', 'samples', 'music']) for (const [p, d] of Object.entries((await done(s.get(n))) || {})) put(top_(n), p, d); } catch (e) { /* a fresh start */ }
 }
 setInterval(keep, 2000);
 addEventListener('pagehide', keep);
@@ -68,11 +79,13 @@ async function assets(app) {
 let run = null, sound = null, wanted = false;                /* run: {x: exports, ended} */
 async function start(app) {
   await assets(app);
-  const wasi = new WASI([app], [`LILITH_DATA=/data/${app}`, `LILITH_ASSETS=/assets/${app}`, 'LILITH_SAMPLES=/samples'],
+  const wasi = new WASI([app], [`LILITH_DATA=/data/${app}`, `LILITH_ASSETS=/assets/${app}`, 'LILITH_SAMPLES=/samples', 'HARMONIC_MUSIC=/music'],
     [new OpenFile(new File([])), ConsoleStdout.lineBuffered((t) => console.log(t)), ConsoleStdout.lineBuffered((t) => console.info(t)), root], { debug: false });
   const io = { ...wasi.wasiImport };
   for (const n of ['fd_write', 'path_rename', 'path_unlink_file', 'path_create_directory']) { const f = io[n]; io[n] = (...a) => { if (n !== 'fd_write' || a[0] > 2) dirty = true; return f(...a); }; }
   let x, ms = 0, asleep = false, stack;
+  const pictures = new Map();
+  gl.bindTexture(gl.TEXTURE_2D, letters);
   const page = {
     wait(t) { if (asleep) { x.asyncify_stop_rewind(); asleep = false; return; } ms = t; asleep = true; x.asyncify_start_unwind(stack); },
     atlas(p, w, h) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.ALPHA, w, h, 0, gl.ALPHA, gl.UNSIGNED_BYTE, new Uint8Array(x.memory.buffer, p, w * h)); },
@@ -81,6 +94,9 @@ async function start(app) {
       gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(x.memory.buffer, p, n * 32), gl.STREAM_DRAW);
       gl.drawArrays(gl.TRIANGLES, 0, n);
     },
+    picture_new(id, p, w, h) { pictures.set(id, texture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(x.memory.buffer, p, w * h * 4)); gl.bindTexture(gl.TEXTURE_2D, letters); },
+    picture_free(id) { gl.deleteTexture(pictures.get(id)); pictures.delete(id); },
+    picture_use(id) { gl.bindTexture(gl.TEXTURE_2D, pictures.get(id) || letters); },
     show() {}, sound(on) { wanted = on !== 0; },
   };
   const code = await WebAssembly.instantiateStreaming(fetch(app + '.wasm'), { wasi_snapshot_preview1: io, page }).catch(async () => WebAssembly.instantiate(await (await fetch(app + '.wasm')).arrayBuffer(), { wasi_snapshot_preview1: io, page }));
@@ -98,7 +114,7 @@ async function start(app) {
       if (ms > 0) setTimeout(again, ms); else next(again);
     };
     go();
-  }).then(() => { if (run === me) { run = null; wanted = false; dirty = true; keep(); } });
+  }).then(() => { for (const t of pictures.values()) gl.deleteTexture(t); if (run === me) { run = null; wanted = false; dirty = true; keep(); } });
   run = me;
   for (const [id, v] of axes.entries()) if (v) x.web_event(AXIS, id, v);
   if ($('switch').getAttribute('aria-pressed') === 'true') x.web_event(SWITCH, 0, 1);
@@ -107,10 +123,18 @@ async function start(app) {
 /* the browser's next picture; when it draws none (hidden), a slow clock, so that the sound goes on */
 function next(f) { let gone = false; const once = () => { if (!gone) { gone = true; f(); } }; requestAnimationFrame(once); setTimeout(once, 250); }
 
-let busy = Promise.resolve(), chosen = 'apsis';
-function choose(app) {
+let busy = Promise.resolve(), chosen = APPS[0].id;
+const about = (id) => APPS.find((a) => a.id === id);
+function show(app) {                                         /* which one is chosen, and the button for its files */
+  const f = about(app).files;
   chosen = app;
   for (const b of document.querySelectorAll('[data-app]')) b.setAttribute('aria-pressed', b.dataset.app === app);
+  $('wav').hidden = !f;
+  if (f) { $('wav').textContent = f.label; $('files').accept = f.accept; }
+  document.querySelector(`[data-app="${app}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function choose(app) {
+  show(app);
   if (!sound) return;
   busy = busy.then(async () => {
     if (chosen !== app) return;
@@ -238,11 +262,13 @@ $('ask').onclick = () => { release(); $('help').hidden = false; };
 $('back').onclick = () => { $('help').hidden = true; };
 $('wav').onclick = () => $('files').click();
 $('files').onchange = async (e) => {
-  const list = [...e.target.files];
-  for (const f of list) put(top_('samples'), f.name.replace(/[/\\]/g, '_'), new Uint8Array(await f.arrayBuffer()));
+  const list = [...e.target.files], to = about(chosen).files;
+  for (const f of list) put(top_(to.to), f.name.replace(/[/\\]/g, '_'), new Uint8Array(await f.arrayBuffer()));
   e.target.value = '';
-  if (list.length) { dirty = true; say(`已載入 ${list.length} 個檔案，在 Sampler 的 SAMPLES 清單裡。`); }
+  if (list.length) { if (to.to === 'music') songs = true; else dirty = true; say(`已載入 ${list.length} 個檔案。${to.said}`); }
 };
 document.addEventListener('contextmenu', (e) => e.preventDefault());
+const asked = new URLSearchParams(location.search).get('app');   /* ?app=harmonic opens with that one */
+show(about(asked) ? asked : chosen);
 await recall();
 window.lilith = { get run() { return run; }, root };

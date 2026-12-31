@@ -8,7 +8,7 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 | Apsis | 0.8.3 | 24 engines, two rings of notes | [apsis-0.8.3.lcl](apsis-0.8.3.lcl) |
 | Metonic | 0.7.0 | Five tracks of loops: four engines and pads | [metonic-0.7.0.lcl](metonic-0.7.0.lcl) |
 | Sampler | 0.3.1 | WAVs on pads, chopped by themselves | [sampler-0.3.1.lcl](sampler-0.3.1.lcl) |
-| HARMONIC | 0.1.0 | A FLAC player that you hold and turn | [harmonic-0.1.0.lcl](harmonic-0.1.0.lcl) |
+| HARMONIC | 0.1.1 | A FLAC player that you hold and turn | [harmonic-0.1.1.lcl](harmonic-0.1.1.lcl) |
 
 ## Try it in the browser
 
@@ -32,6 +32,6 @@ A `.lcl` can also be copied to `ROMS/Lilith` by hand.
 * Lilith's launcher is GPL-3.0-or-later.
 * The browser version uses [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) (MIT or Apache-2.0).
 * Sampler and the shared code are Apache-2.0 and MIT.
-* HARMONIC is Apache-2.0, with dr_libs and stb (public domain or MIT) and parts of Noto Sans (OFL-1.1). It has no browser version yet.
+* HARMONIC is Apache-2.0, with dr_libs and stb (public domain or MIT) and parts of Noto Sans (OFL-1.1).
 
 The licence texts are in `licenses/` and inside every package.
