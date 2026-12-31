@@ -1,15 +1,16 @@
 [
  {
   "id": "apsis",
-  "label": "APSIS",
+  "label": "Apsis",
   "version": "0.8.3",
   "order": 1
  },
  {
   "id": "metonic",
-  "label": "METONIC",
+  "label": "Metonic",
   "version": "0.7.0",
-  "order": 2
+  "order": 2,
+  "was": "orrery"
  },
  {
   "id": "sampler",
@@ -24,15 +25,16 @@
   }
  },
  {
-  "id": "harmonic",
-  "label": "HARMONIC",
-  "version": "0.4.0",
+  "id": "rota",
+  "label": "Rota",
+  "version": "0.5.0",
   "order": 4,
+  "was": "harmonic",
   "files": {
    "label": "+ 歌曲",
    "accept": ".flac,.mp3,.ogg,.oga,.wav,.aif,.aiff,audio/*",
    "to": "music",
-   "said": "按 F2 打開 MNEME 就有。"
+   "said": "按 F2 打開 ARCHIVE 就有。"
   }
  }
 ]

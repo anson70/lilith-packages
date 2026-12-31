@@ -79,7 +79,7 @@ async function assets(app) {
 let run = null, sound = null, wanted = false;                /* run: {x: exports, ended} */
 async function start(app) {
   await assets(app);
-  const wasi = new WASI([app], [`LILITH_DATA=/data/${app}`, `LILITH_ASSETS=/assets/${app}`, 'LILITH_SAMPLES=/samples', 'HARMONIC_MUSIC=/music', 'HARMONIC_LISTS=/data/harmonic/lists'],
+  const wasi = new WASI([app], [`LILITH_DATA=/data/${app}`, `LILITH_ASSETS=/assets/${app}`, 'LILITH_SAMPLES=/samples', 'ROTA_MUSIC=/music', 'ROTA_LISTS=/data/rota/lists'],
     [new OpenFile(new File([])), ConsoleStdout.lineBuffered((t) => console.log(t)), ConsoleStdout.lineBuffered((t) => console.info(t)), root], { debug: false });
   const io = { ...wasi.wasiImport };
   for (const n of ['fd_write', 'path_rename', 'path_unlink_file', 'path_create_directory']) { const f = io[n]; io[n] = (...a) => { if (n !== 'fd_write' || a[0] > 2) dirty = true; return f(...a); }; }
@@ -268,7 +268,7 @@ $('files').onchange = async (e) => {
   if (list.length) { if (to.to === 'music') songs = true; else dirty = true; say(`已載入 ${list.length} 個檔案。${to.said}`); }
 };
 document.addEventListener('contextmenu', (e) => e.preventDefault());
-const asked = new URLSearchParams(location.search).get('app');   /* ?app=harmonic opens with that one */
-show(about(asked) ? asked : chosen);
+const asked = new URLSearchParams(location.search).get('app');   /* ?app=rota opens with that one; so does the name it had before */
+show((APPS.find((a) => a.id === asked) || APPS.find((a) => a.was === asked && asked) || about(chosen)).id);
 await recall();
 window.lilith = { get run() { return run; }, root };

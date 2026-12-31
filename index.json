@@ -43,14 +43,15 @@
    "sha256": "502ff6fee4d5148e0ff0ccc53bcb9fec39ae34e48f1a20aa29d39264719760df"
   },
   {
-   "id": "harmonic",
+   "id": "rota",
    "kind": "lcl",
-   "name": "HARMONIC",
-   "version": "0.4.0",
+   "name": "Rota",
+   "version": "0.5.0",
    "about": "A music player that you hold and turn",
-   "file": "harmonic-0.4.0.lcl",
-   "size": 4329224,
-   "sha256": "56edde6130631711033d9131c21e4fbd3e1faf7f5fc225cae3ba95be4fa53b37"
+   "file": "rota-0.5.0.lcl",
+   "was": "harmonic",
+   "size": 4329891,
+   "sha256": "b1e302dd116c6878b44495f879e9fd00cc2e39f298982ec0b332ae58c3036d57"
   }
  ]
 }

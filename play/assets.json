@@ -1,10 +1,4 @@
 {
- "harmonic": [
-  "fonts/NotoSansKR-part.ttf",
-  "fonts/NotoSansSC-part.ttf",
-  "fonts/NotoSansTC-part.ttf",
-  "music/demo.flac"
- ],
  "metonic": [
   "acoustic/Clap.wav",
   "acoustic/Clave.wav",
@@ -31,6 +25,12 @@
   "kit/Rim.wav",
   "kit/Snare.wav",
   "kit/Tom.wav"
+ ],
+ "rota": [
+  "fonts/NotoSansKR-part.ttf",
+  "fonts/NotoSansSC-part.ttf",
+  "fonts/NotoSansTC-part.ttf",
+  "music/demo.flac"
  ],
  "sampler": [
   "samples/Bass C.wav",
