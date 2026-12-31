@@ -3,8 +3,8 @@
 <head>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <meta charset="utf-8">
-<title>LILITH Brick Pro 模擬器</title>
-<meta name="description" content="Browser simulator of a handheld game device with two sticks, a D-pad and shoulder buttons that runs music programs: the APSIS synthesizer, the ROTA player, the METONIC loop sequencer and a pad sampler. Played by touch on a phone, with a keyboard or with a gamepad. A dark device body with a 4:3 screen on top and controls below.">
+<title>Lilith Brick Pro 模擬器</title>
+<meta name="description" content="Browser simulator of a handheld game device with two sticks, a D-pad and shoulder buttons that runs music programs: the Apsis synthesizer, the Rota player, the Metonic loop sequencer and a pad sampler. Played by touch on a phone, with a keyboard or with a gamepad. A dark device body with a 4:3 screen on top and controls below.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <style>
 :root{color-scheme:dark;--body:#2a2031;--deep:#18111e;--key:#3d3046;--edge:#574664;--ink:#f1e8d8;--dim:#b3a3ba;--hot:#ff6236}
@@ -69,7 +69,7 @@ canvas{display:block;width:100%;height:100%}
   <input id="files" type="file" accept=".wav,audio/wav,audio/x-wav" multiple hidden>
  </nav>
  <div id="screen"><canvas id="lcd" width="1024" height="768"></canvas>
-  <div id="cover"><b>LILITH</b><p id="note">Brick Pro 模擬器。跑的是和掌機上同一份程式。</p><button id="go">開始</button></div></div>
+  <div id="cover"><b>Lilith</b><p id="note">Brick Pro 模擬器。跑的是和掌機上同一份程式。</p><button id="go">開始</button></div></div>
  <div id="ls" class="pair"><button class="k" data-b="10">L2</button><button class="k" data-b="8">L1</button></div>
  <div id="side"><button class="k" id="switch" aria-pressed="false">撥桿 ↑</button></div>
  <div id="rs" class="pair"><button class="k" data-b="9">R1</button><button class="k" data-b="11">R2</button></div>
@@ -93,11 +93,11 @@ canvas{display:block;width:100%;height:100%}
  <table><tr><td>W A S D</td><td>十字鍵</td></tr><tr><td>I J K L</td><td>X、Y、B、A</td></tr><tr><td>T F G H</td><td>左搖桿</td></tr><tr><td>方向鍵</td><td>右搖桿</td></tr><tr><td>Q、O</td><td>L1、R1</td></tr><tr><td>E、U</td><td>L2、R2</td></tr><tr><td>1、2、Esc</td><td>SELECT、START、MENU</td></tr><tr><td>3、4</td><td>F1、F2</td></tr><tr><td>Z、M</td><td>L3、R3</td></tr></table>
  <h3>遊戲手把</h3><p>接上後按任一鍵就能用。</p>
  <h3>和實機不同的地方</h3>
- <p>聲音會比實機慢一點。沒有麥克風，所以 SAMPLER 不能錄音，請用上方的「WAV」，再到 SAMPLER 的 SAMPLES 清單選。ROTA 附一首示範曲；用上方的「+ 歌曲」放自己的歌（FLAC、MP3、OGG、WAV、AIFF），檔案只留在這個瀏覽器，不會上傳。HOME 鍵沒有放上來。LOAD 顯示的是這台裝置的負載，不是 Brick Pro 的。</p>
+ <p>聲音會比實機慢一點。沒有麥克風，所以 Sampler 不能錄音，請用上方的「WAV」，再到 Sampler 的 SAMPLES 清單選。Rota 附一首示範曲；用上方的「+ 歌曲」放自己的歌（FLAC、MP3、OGG、WAV、AIFF），檔案只留在這個瀏覽器，不會上傳。HOME 鍵沒有放上來。LOAD 顯示的是這台裝置的負載，不是 Brick Pro 的。</p>
  <p>iPhone 沒有聲音時，請關掉側邊的靜音開關。</p>
  <p>設定和專案存在這個瀏覽器裡，換裝置不會跟著走。</p>
  <h3>授權</h3>
- <p>APSIS 和 METONIC 是 GPL-3.0，使用 Clipper 的引擎和 CHIMERA 的人聲核心，<a href="https://github.com/anson70/lilith-packages" style="color:var(--hot)">原始碼在這裡</a>。其他程式是 Apache-2.0 和 MIT。這個頁面和 TrimUI 沒有關係。</p>
+ <p>Apsis 和 Metonic 是 GPL-3.0，使用 Clipper 的引擎和 CHIMERA 的人聲核心，<a href="https://github.com/anson70/lilith-packages" style="color:var(--hot)">原始碼在這裡</a>。其他程式是 Apache-2.0 和 MIT。這個頁面和 TrimUI 沒有關係。</p>
  <p><button class="k" id="back">回到掌機</button></p>
 </section>
 <div id="say" role="status"></div>

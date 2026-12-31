@@ -4,7 +4,7 @@
   {
    "id": "lilith",
    "kind": "app",
-   "name": "LILITH",
+   "name": "Lilith",
    "version": "8",
    "about": "The platform itself",
    "file": "Lilith-muOS-brickpro-8.muxapp",
@@ -14,28 +14,28 @@
   {
    "id": "apsis",
    "kind": "lcl",
-   "name": "APSIS",
-   "version": "0.8.3",
+   "name": "Apsis",
+   "version": "0.9.0",
    "about": "24 engines, two rings of notes",
-   "file": "apsis-0.8.3.lcl",
-   "size": 693729,
-   "sha256": "9bca7e2e0c6d1ee76075228460f772ec1c854a2c4310795002ecaed5a00b3f1e"
+   "file": "apsis-0.9.0.lcl",
+   "size": 792758,
+   "sha256": "cd3f136d3e6854673f8733aac0db453695d5ac72fc930d377b8e7892f0515774"
   },
   {
    "id": "metonic",
    "kind": "lcl",
-   "name": "METONIC",
-   "version": "0.7.0",
+   "name": "Metonic",
+   "version": "0.7.2",
    "about": "Five tracks of loops: four engines and pads",
-   "file": "metonic-0.7.0.lcl",
+   "file": "metonic-0.7.2.lcl",
    "was": "orrery",
-   "size": 4174390,
-   "sha256": "a3a3d98b17d91c339fd87d62d1c6149470263443637ea86ff0dd163e98cc91d3"
+   "size": 4273989,
+   "sha256": "a78105d7570300f9d7a8594fd404597bb3467e70483a55c9ee01a0edeffc9336"
   },
   {
    "id": "sampler",
    "kind": "lcl",
-   "name": "SAMPLER",
+   "name": "Sampler",
    "version": "0.3.1",
    "about": "WAVs on pads, chopped by themselves",
    "file": "sampler-0.3.1.lcl",
@@ -45,7 +45,7 @@
   {
    "id": "rota",
    "kind": "lcl",
-   "name": "ROTA",
+   "name": "Rota",
    "version": "0.5.0",
    "about": "A music player that you hold and turn",
    "file": "rota-0.5.0.lcl",
