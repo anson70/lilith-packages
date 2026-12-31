@@ -2,13 +2,13 @@
  {
   "id": "apsis",
   "label": "APSIS",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "order": 1
  },
  {
   "id": "metonic",
   "label": "METONIC",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "order": 2,
   "was": "orrery"
  },
