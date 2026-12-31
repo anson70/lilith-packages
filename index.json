@@ -36,12 +36,12 @@
    "id": "tagsam",
    "kind": "lcl",
    "name": "TAGSAM",
-   "version": "0.6.4",
+   "version": "0.7.0",
    "about": "Get a sound, cut it by ear, play the pieces, loop them",
-   "file": "tagsam-0.6.4.lcl",
+   "file": "tagsam-0.7.0.lcl",
    "was": "sampler",
-   "size": 1631686,
-   "sha256": "9d66672f00d2134c33a362214c5ce4b227fd17f74b47abd1e9cbae5b973798d9"
+   "size": 1638326,
+   "sha256": "1cd29b44f17c651702999cb031405545d724f9528bd75d428da6bf83cc1e7e56"
   },
   {
    "id": "rota",
