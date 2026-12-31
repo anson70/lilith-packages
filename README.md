@@ -7,7 +7,7 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 | LILITH | 13 | The platform itself | [Lilith-muOS-brickpro-13.muxapp](Lilith-muOS-brickpro-13.muxapp) |
 | APSIS | 0.10.1 | 25 engines, two rings of notes | [apsis-0.10.1.lcl](apsis-0.10.1.lcl) |
 | METONIC | 0.8.1 | Five tracks of loops: four engines and pads | [metonic-0.8.1.lcl](metonic-0.8.1.lcl) |
-| TAGSAM | 0.6.3 | Get a sound, cut it by ear, play the pieces, loop them | [tagsam-0.6.3.lcl](tagsam-0.6.3.lcl) |
+| TAGSAM | 0.6.4 | Get a sound, cut it by ear, play the pieces, loop them | [tagsam-0.6.4.lcl](tagsam-0.6.4.lcl) |
 | ROTA | 0.8.1 | A music player that you hold and turn | [rota-0.8.1.lcl](rota-0.8.1.lcl) |
 
 ## Try it in the browser
