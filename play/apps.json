@@ -2,20 +2,20 @@
  {
   "id": "apsis",
   "label": "APSIS",
-  "version": "0.9.4",
+  "version": "0.10.0",
   "order": 1
  },
  {
   "id": "metonic",
   "label": "METONIC",
-  "version": "0.7.9",
+  "version": "0.8.0",
   "order": 2,
   "was": "orrery"
  },
  {
   "id": "tagsam",
   "label": "TAGSAM",
-  "version": "0.3.1",
+  "version": "0.5.3",
   "order": 3,
   "was": "sampler",
   "files": {
