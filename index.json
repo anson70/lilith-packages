@@ -4,7 +4,7 @@
   {
    "id": "lilith",
    "kind": "app",
-   "name": "Lilith",
+   "name": "LILITH",
    "version": "8",
    "about": "The platform itself",
    "file": "Lilith-muOS-brickpro-8.muxapp",
@@ -14,7 +14,7 @@
   {
    "id": "apsis",
    "kind": "lcl",
-   "name": "Apsis",
+   "name": "APSIS",
    "version": "0.9.0",
    "about": "24 engines, two rings of notes",
    "file": "apsis-0.9.0.lcl",
@@ -24,7 +24,7 @@
   {
    "id": "metonic",
    "kind": "lcl",
-   "name": "Metonic",
+   "name": "METONIC",
    "version": "0.7.2",
    "about": "Five tracks of loops: four engines and pads",
    "file": "metonic-0.7.2.lcl",
@@ -35,7 +35,7 @@
   {
    "id": "sampler",
    "kind": "lcl",
-   "name": "Sampler",
+   "name": "SAMPLER",
    "version": "0.3.1",
    "about": "WAVs on pads, chopped by themselves",
    "file": "sampler-0.3.1.lcl",
@@ -45,7 +45,7 @@
   {
    "id": "rota",
    "kind": "lcl",
-   "name": "Rota",
+   "name": "ROTA",
    "version": "0.5.0",
    "about": "A music player that you hold and turn",
    "file": "rota-0.5.0.lcl",
