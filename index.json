@@ -41,6 +41,16 @@
    "file": "sampler-0.3.1.lcl",
    "size": 1451442,
    "sha256": "2f20a1b30d828b8a17fc19c004717d6f86640fdad2eb86f3f8cd2fdc2321a669"
+  },
+  {
+   "id": "harmonic",
+   "kind": "lcl",
+   "name": "HARMONIC",
+   "version": "0.1.0",
+   "about": "A FLAC player that you hold and turn",
+   "file": "harmonic-0.1.0.lcl",
+   "size": 4183451,
+   "sha256": "8d460a386283e7cd38643456f709aaefa3ac0889aa34205815ae0b6505733b92"
   }
  ]
 }
