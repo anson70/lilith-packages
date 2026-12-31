@@ -8,20 +8,21 @@
  {
   "id": "metonic",
   "label": "METONIC",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "order": 2,
   "was": "orrery"
  },
  {
-  "id": "sampler",
-  "label": "SAMPLER",
-  "version": "0.3.1",
+  "id": "tagsam",
+  "label": "TAGSAM",
+  "version": "0.1.2",
   "order": 3,
+  "was": "sampler",
   "files": {
    "label": "WAV",
    "accept": ".wav,audio/wav,audio/x-wav",
    "to": "samples",
-   "said": "在 SAMPLER 的 SAMPLES 清單裡。"
+   "said": "在 TAGSAM 按住 L2 再按 A，SOUNDS 清單裡。"
   }
  },
  {

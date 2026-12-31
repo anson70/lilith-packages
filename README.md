@@ -4,10 +4,10 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 
 | | Version | | File |
 |---|---|---|---|
-| LILITH | 8 | The platform itself | [Lilith-muOS-brickpro-8.muxapp](Lilith-muOS-brickpro-8.muxapp) |
+| LILITH | 10 | The platform itself | [Lilith-muOS-brickpro-10.muxapp](Lilith-muOS-brickpro-10.muxapp) |
 | APSIS | 0.9.1 | 24 engines, two rings of notes | [apsis-0.9.1.lcl](apsis-0.9.1.lcl) |
-| METONIC | 0.7.3 | Five tracks of loops: four engines and pads | [metonic-0.7.3.lcl](metonic-0.7.3.lcl) |
-| SAMPLER | 0.3.1 | WAVs on pads, chopped by themselves | [sampler-0.3.1.lcl](sampler-0.3.1.lcl) |
+| METONIC | 0.7.4 | Five tracks of loops: four engines and pads | [metonic-0.7.4.lcl](metonic-0.7.4.lcl) |
+| TAGSAM | 0.1.2 | Get a sound, cut it by ear, play the pieces | [tagsam-0.1.2.lcl](tagsam-0.1.2.lcl) |
 | ROTA | 0.5.0 | A music player that you hold and turn | [rota-0.5.0.lcl](rota-0.5.0.lcl) |
 
 ## Try it in the browser
@@ -17,7 +17,7 @@ works too. Settings stay in your browser.
 
 ## Install
 
-1. Copy [Lilith-muOS-brickpro-8.muxapp](Lilith-muOS-brickpro-8.muxapp) to the folder `ARCHIVE` of the card and install it with the Archive Manager of MustardOS.
+1. Copy [Lilith-muOS-brickpro-10.muxapp](Lilith-muOS-brickpro-10.muxapp) to the folder `ARCHIVE` of the card and install it with the Archive Manager of MustardOS.
 2. Start Lilith from Applications and press **X**. The page GET lists what can be loaded over Wi-Fi; **A** loads it.
 
 Later versions, of Lilith too, come through the same page. Settings, sounds and projects stay. Every file is checked against
@@ -31,7 +31,7 @@ A `.lcl` can also be copied to `ROMS/Lilith` by hand.
   CHIMERA (MIT). The complete source of both, with the scripts that build it for the device and for the browser, is [apsis-0.9.1-source.zip](apsis-0.9.1-source.zip).
 * Lilith's launcher is GPL-3.0-or-later.
 * The browser version uses [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) (MIT or Apache-2.0).
-* Sampler and the shared code are Apache-2.0 and MIT.
+* TAGSAM and the shared code are Apache-2.0 and MIT.
 * ROTA is Apache-2.0, with dr_libs and stb (public domain or MIT) and parts of Noto Sans (OFL-1.1).
 
 The licence texts are in `licenses/` and inside every package.

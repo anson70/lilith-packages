@@ -5,11 +5,11 @@
    "id": "lilith",
    "kind": "app",
    "name": "LILITH",
-   "version": "8",
+   "version": "10",
    "about": "The platform itself",
-   "file": "Lilith-muOS-brickpro-8.muxapp",
-   "size": 2272861,
-   "sha256": "9ea023006ce4ce74062a4a8bf127fbf632d0ec3474377502b277af48c0dd6dcc"
+   "file": "Lilith-muOS-brickpro-10.muxapp",
+   "size": 2504361,
+   "sha256": "780c778e12f93cc47eabb2f118fd5387c007ee781ad8042adfe41997f35cb949"
   },
   {
    "id": "apsis",
@@ -25,22 +25,23 @@
    "id": "metonic",
    "kind": "lcl",
    "name": "METONIC",
-   "version": "0.7.3",
+   "version": "0.7.4",
    "about": "Five tracks of loops: four engines and pads",
-   "file": "metonic-0.7.3.lcl",
+   "file": "metonic-0.7.4.lcl",
    "was": "orrery",
-   "size": 4274098,
-   "sha256": "66d84f6214a9c9091c0bcfd05fd26f3583da5a7783dac182cbaeec0e07ed2891"
+   "size": 4280379,
+   "sha256": "1394d1eaf4271f6a627b570f6a9cc8826df05d2738fd33ddea2af0133f065b62"
   },
   {
-   "id": "sampler",
+   "id": "tagsam",
    "kind": "lcl",
-   "name": "SAMPLER",
-   "version": "0.3.1",
-   "about": "WAVs on pads, chopped by themselves",
-   "file": "sampler-0.3.1.lcl",
-   "size": 1451442,
-   "sha256": "502ff6fee4d5148e0ff0ccc53bcb9fec39ae34e48f1a20aa29d39264719760df"
+   "name": "TAGSAM",
+   "version": "0.1.2",
+   "about": "Get a sound, cut it by ear, play the pieces",
+   "file": "tagsam-0.1.2.lcl",
+   "was": "sampler",
+   "size": 1529180,
+   "sha256": "05328c0762a30071dfc34783e3e15149e54b72c9a01e0356c832c994a3d157a6"
   },
   {
    "id": "rota",

@@ -32,7 +32,7 @@
   "fonts/NotoSansTC-part.ttf",
   "music/demo.flac"
  ],
- "sampler": [
+ "tagsam": [
   "samples/Bass C.wav",
   "samples/Chord Cm7.wav",
   "samples/Clap.wav",
