@@ -32,7 +32,7 @@
   "order": 4,
   "was": "harmonic",
   "files": {
-   "label": "+ 歌曲",
+   "label": "+ SONGS",
    "accept": ".flac,.mp3,.ogg,.oga,.wav,.aif,.aiff,audio/*",
    "to": "music",
    "said": "按 F2 打開 ARCHIVE 就有。"

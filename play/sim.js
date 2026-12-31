@@ -70,7 +70,7 @@ async function assets(app) {
   const list = (await (await fetch('assets.json')).json())[app] || [];
   if (top_('assets').contents.has(app)) return;
   let n = 0;
-  const got = await Promise.all(list.map(async (p) => { const d = new Uint8Array(await (await fetch(('assets/' + app + '/' + p).split('/').map(encodeURIComponent).join('/'))).arrayBuffer()); $('note').textContent = `載入中 ${++n}/${list.length}`; return [p, d]; }));
+  const got = await Promise.all(list.map(async (p) => { const d = new Uint8Array(await (await fetch(('assets/' + app + '/' + p).split('/').map(encodeURIComponent).join('/'))).arrayBuffer()); $('note').textContent = `LOADING ${++n}/${list.length}`; return [p, d]; }));
   put(top_('assets'), app + '/', null);
   for (const [p, d] of got) put(top_('assets').contents.get(app), p, d);
 }
@@ -130,7 +130,7 @@ function show(app) {                                         /* which one is cho
   chosen = app;
   for (const b of document.querySelectorAll('[data-app]')) b.setAttribute('aria-pressed', b.dataset.app === app);
   $('wav').hidden = !f;
-  if (f) { $('wav').textContent = f.label; $('files').accept = f.accept; }
+  if (f) { $('wav').firstElementChild.textContent = f.label; $('files').accept = f.accept; }
   document.querySelector(`[data-app="${app}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 function choose(app) {
@@ -140,8 +140,8 @@ function choose(app) {
     if (chosen !== app) return;
     release();
     if (run) { const r = run; r.x.web_quit(); await r.ended; }
-    $('cover').hidden = false; $('go').hidden = true; $('note').textContent = '載入中';
-    try { const me = await start(app); $('cover').hidden = true; me.ended.then(() => { if (!run) { $('cover').hidden = false; $('go').hidden = false; $('note').textContent = '已經離開。'; $('go').textContent = '再開一次'; } }); }
+    $('cover').hidden = false; $('go').hidden = true; $('note').textContent = 'LOADING';
+    try { const me = await start(app); $('cover').hidden = true; me.ended.then(() => { if (!run) { $('cover').hidden = false; $('go').hidden = false; $('note').textContent = 'IT HAS ENDED'; $('go').textContent = 'START AGAIN'; } }); }
     catch (e) { console.error(e); $('note').textContent = '載入失敗：' + e.message; $('go').hidden = false; }
   });
 }
@@ -222,7 +222,7 @@ for (const id of ['lk', 'rk']) {
     lean(a, x, y);
   }, (e) => { if (who === e.pointerId) { who = null; lean(a, 0, 0); } });
 }
-$('switch').onclick = () => { const on = $('switch').getAttribute('aria-pressed') !== 'true'; $('switch').setAttribute('aria-pressed', on); $('switch').classList.toggle('on', on); $('switch').textContent = on ? '撥桿 ↓' : '撥桿 ↑'; run?.x.web_event(SWITCH, 0, on ? 1 : 0); };
+$('switch').onclick = () => { const on = $('switch').getAttribute('aria-pressed') !== 'true'; $('switch').setAttribute('aria-pressed', on); $('switch').classList.toggle('on', on); $('switch').textContent = on ? 'SW ↓' : 'SW ↑'; run?.x.web_event(SWITCH, 0, on ? 1 : 0); };
 
 const KEY = { KeyW: 0, KeyS: 1, KeyA: 2, KeyD: 3, KeyL: 4, KeyK: 5, KeyI: 6, KeyJ: 7, KeyQ: 8, KeyO: 9, KeyE: 10, KeyU: 11, KeyZ: 12, KeyM: 13, Digit1: 14, Digit2: 15, Escape: 16, Digit3: 17, Digit4: 18, Home: 19 };
 const LEAN = { KeyT: [0, 0, 1], KeyG: [0, 0, -1], KeyF: [0, -1, 0], KeyH: [0, 1, 0], ArrowUp: [2, 0, 1], ArrowDown: [2, 0, -1], ArrowLeft: [2, -1, 0], ArrowRight: [2, 1, 0] };

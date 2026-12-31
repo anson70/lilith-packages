@@ -6,99 +6,111 @@
 <title>LILITH Brick Pro 模擬器</title>
 <meta name="description" content="Browser simulator of a handheld game device with two sticks, a D-pad and shoulder buttons that runs music programs: the APSIS synthesizer, the ROTA player, the METONIC loop sequencer and the sampler TAGSAM. Played by touch on a phone, with a keyboard or with a gamepad. A dark device body with a 4:3 screen on top and controls below.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0d11">
 <style>
-:root{color-scheme:dark;--body:#14161c;--deep:#0c0d11;--key:#1e212a;--edge:#3d4150;--ink:#e8eaf0;--dim:#8b8fa3;--hot:#d6ff57}
+/* the colours, the typefaces and the thin lines of LILITH (launcher/brickpro/sky.c); LIT is only for what is pressed or moves (WB11) */
+@font-face{font-family:Michroma;src:url(fonts/michroma.ttf);font-display:block}
+@font-face{font-family:"Share Tech Mono";src:url(fonts/share-tech-mono.ttf);font-display:block}
+:root{color-scheme:dark;--back:#0c0d11;--faint:#262933;--edge:#6b7088;--ink:#e8eaf0;--dim:#8b8fa3;--lit:#d6ff57;--glow:#d6ff571f;--name:Michroma,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:var(--body);color:var(--ink);font:15px/1.5 "Space Grotesk","Noto Sans TC",system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+body{background:var(--back);color:var(--ink);font:15px/1.5 "Share Tech Mono","Noto Sans TC","PingFang TC",system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;touch-action:none}
-:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:focus-visible{outline:1px solid var(--lit);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #device{height:100dvh;display:grid;gap:8px;padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
  grid-template-columns:1fr auto 1fr;grid-template-rows:44px auto 42px minmax(0,1.1fr) minmax(0,1fr);
  grid-template-areas:"top top top" "screen screen screen" "ls side rs" "pad mid face" "lk low rk"}
-#top{grid-area:top;display:flex;align-items:center;gap:4px}
-#top button{height:40px;padding:0 clamp(5px,2vw,10px);font-size:clamp(12.5px,3.6vw,15px);border-radius:8px;color:var(--dim);touch-action:manipulation}
-#top button[aria-pressed=true]{color:var(--deep);background:var(--hot);font-weight:700}
-#top .gap{flex:1}#apps{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#apps button{flex:none;touch-action:pan-x}#top>button{flex:none}#top [hidden]{display:none}
-#screen{grid-area:screen;justify-self:center;position:relative;background:#000;border-radius:6px;overflow:hidden;width:min(100%,calc((100dvh - 44px)*.50*4/3));aspect-ratio:4/3;margin:0 auto}
+#top{grid-area:top;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--faint)}
+#top button{height:43px;font-size:clamp(13px,3.6vw,15px);color:var(--dim);touch-action:manipulation}
+#apps button{position:relative;padding:0 clamp(4px,1.3vw,12px)}#apps button[aria-pressed=true]{color:var(--ink)}
+#apps button[aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--lit)}
+#top>button span{border:1px solid var(--edge);padding:2px clamp(4px,1.6vw,8px);color:var(--ink)}
+#top .gap{flex:1}#apps{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#apps button{flex:none;touch-action:pan-x}#top>button{flex:none}#top [hidden]{display:none}
+#screen{grid-area:screen;justify-self:center;position:relative;background:var(--back);overflow:hidden;width:min(100%,calc((100dvh - 44px)*.50*4/3));aspect-ratio:4/3;margin:0 auto}
 canvas{display:block;width:100%;height:100%}
-#cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:16px;text-align:center;background:var(--deep)}
-#cover b{font-size:clamp(26px,7vw,46px);line-height:1.05}
-#cover p{margin:0;color:var(--dim);max-width:32em}
-#go{background:var(--hot);color:var(--deep);font-weight:700;border-radius:10px;padding:10px 26px;min-height:46px;touch-action:manipulation}
-#cover[hidden],#help[hidden]{display:none}
+#cover{position:absolute;inset:0;background:var(--back);text-align:center;container-type:size;display:grid;justify-items:center;align-content:end;padding-bottom:3cqh}
+#cover>svg{position:absolute;left:0;top:-4cqh;width:100%;height:100%}
+#cover b{position:relative;font:400 7.6cqw/1 var(--name);letter-spacing:.42em;margin-right:-.42em}
+#cover p{position:relative;margin:1.6cqh 0 2.6cqh;color:var(--dim);font-size:max(12px,2.3cqw);line-height:1.3;min-height:1.3em}
+#go{position:relative;border:1px solid var(--ink);padding:0 20px;min-height:max(40px,9cqh);font-size:max(15px,2.8cqw);touch-action:manipulation}#go:active{border-color:var(--lit);color:var(--lit)}
+#cover[hidden],#help[hidden],#go[hidden]{display:none}
+#cover .way{stroke:var(--lit);stroke-width:4;stroke-linecap:round;stroke-dasharray:10 100;animation:way 7s linear infinite}
+@keyframes way{to{stroke-dashoffset:-110}}
 .pair{display:flex;gap:8px}.pair button{flex:1}
 #ls{grid-area:ls}#rs{grid-area:rs}#side{grid-area:side}
-.k{background:var(--key);border-radius:9px;box-shadow:inset 0 0 0 1px var(--edge);min-height:38px;padding:0 10px;font-weight:600;font-size:14px;color:var(--ink)}
-.k.on,.d.on{background:var(--hot);color:var(--deep);box-shadow:none}
+.k{border:1px solid var(--edge);min-height:38px;padding:0 10px;font-size:16px;color:var(--ink)}
+.k.on{border-color:var(--lit);color:var(--lit);background:var(--glow)}
 #mid,#low{display:grid;gap:6px;align-content:center;justify-items:stretch;width:74px}
-#mid{grid-area:mid}#low{grid-area:low}#mid .k,#low .k{font-size:12px;padding:0 4px;min-height:34px}
+#mid{grid-area:mid}#low{grid-area:low}#mid .k,#low .k{font-size:14px;padding:0 4px;min-height:min(34px,4.4dvh)}
 .cell{container-type:size;display:grid;place-items:center}
 .zone{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh);touch-action:none}
 
-.d{position:absolute;width:35%;height:35%;display:grid;place-items:center;background:var(--key);box-shadow:inset 0 0 0 1px var(--edge);font-weight:700;font-size:18px;pointer-events:none}
-.d.u{left:32.5%;top:0}.d.l{left:0;top:32.5%}.d.r{right:0;top:32.5%}.d.b{left:32.5%;bottom:0}
-#pad .d{border-radius:9px}#face .d{border-radius:50%}
-#pad i{position:absolute;left:32.5%;top:32.5%;width:35%;height:35%;background:var(--key)}
-#pad svg{width:42%;fill:currentColor}
-.stick{border-radius:50%;background:var(--deep);box-shadow:inset 0 0 0 2px var(--edge)}
-.stick span{position:absolute;left:24%;top:24%;width:52%;height:52%;border-radius:50%;background:var(--key);box-shadow:inset 0 0 0 1px var(--edge);display:grid;place-items:center;font-size:13px;color:var(--dim);pointer-events:none}
-.stick.on span{background:var(--hot);color:var(--deep)}
+.d{position:absolute;width:34%;height:34%;display:grid;place-items:center;font:400 17px/1 var(--name);pointer-events:none}
+.d.u{left:33%;top:0}.d.l{left:0;top:33%}.d.r{right:0;top:33%}.d.b{left:33%;bottom:0}
+.d.on{color:var(--lit);background:var(--glow)}
+#face .d{border-radius:50%;border:1px solid var(--edge)}#face .d.on{border-color:var(--lit)}
+.zone>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--edge);overflow:visible}.zone>svg *{vector-effect:non-scaling-stroke}
+#pad .d svg{width:34%;fill:currentColor}
+.stick span{position:absolute;left:24%;top:24%;width:52%;height:52%;border-radius:50%;background:var(--back);border:1px solid var(--faint);display:grid;place-items:center;font-size:15px;color:var(--dim);pointer-events:none}
+.stick span svg{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);fill:var(--ink)}
+.stick.on span{color:var(--lit)}.stick.on span svg{fill:var(--lit)}
 @media (orientation:landscape) and (max-height:560px){
  #device{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:40px 34px minmax(0,1fr) minmax(0,1fr) 34px;gap:5px 12px;
   grid-template-areas:"top top top" "ls screen rs" "pad screen face" "lk screen rk" "lk mid rk"}
  #screen{width:calc((100dvh - 130px)*4/3);align-self:center}
  #mid,#low{display:flex;width:auto;justify-content:center}
  #low{grid-area:mid;justify-self:end}#mid{justify-self:start}
- #side{display:none}.k{min-height:32px}
+ #side{display:none}.k{min-height:32px}#mid .k,#low .k{min-height:32px}
 }
 @media (orientation:landscape) and (min-height:561px){#device{width:min(100%,72dvh);margin:0 auto}}
-#help{position:fixed;inset:0;background:var(--deep);overflow:auto;padding:20px max(20px,calc(50vw - 340px));user-select:text;-webkit-user-select:text;touch-action:auto;z-index:2}
-#help h2{font-size:28px;line-height:1.1;margin:0 0 14px}#help h3{margin:22px 0 4px;font-size:18px}#help p{margin:0 0 8px}
-#help table{border-collapse:collapse;width:100%}#help td{padding:5px 8px 5px 0;border-top:1px solid var(--key);vertical-align:top}#help td:first-child{width:42%;color:var(--dim)}
+#help{position:fixed;inset:0;background:var(--back);overflow:auto;padding:20px max(20px,calc(50vw - 340px));user-select:text;-webkit-user-select:text;touch-action:auto;z-index:2}
+#help h2{font:400 26px/1.1 var(--name);margin:0 0 14px}#help h3{margin:24px 0 6px;font-size:17px;font-weight:400;color:var(--dim)}#help p{margin:0 0 8px}
+#help table{border-collapse:collapse;width:100%}#help td{padding:5px 8px 5px 0;border-top:1px solid var(--faint);vertical-align:top}#help td:first-child{width:42%}#help kbd{font:inherit;display:inline-block;border:1px solid var(--edge);padding:0 6px;margin:1px 4px 1px 0;line-height:1.45}
 #help .k{min-height:44px;padding:0 20px;touch-action:manipulation}
-#say{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--deep);padding:8px 16px;border-radius:9px;max-width:90vw}
+#say{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--back);border:1px solid var(--ink);padding:8px 16px;max-width:90vw;width:max-content;z-index:3}
 #say:empty{display:none}
 </style>
 </head>
 <body>
 <main id="device">
  <nav id="top">
-  <span id="apps"></span><span class="gap"></span><button id="wav" hidden>WAV</button><button id="ask">說明</button>
+  <span id="apps"></span><span class="gap"></span><button id="wav" hidden><span>WAV</span></button><button id="ask" aria-label="說明"><span>HELP</span></button>
   <input id="files" type="file" accept=".wav,audio/wav,audio/x-wav" multiple hidden>
  </nav>
  <div id="screen"><canvas id="lcd" width="1024" height="768"></canvas>
-  <div id="cover"><b>LILITH</b><p id="note">Brick Pro 模擬器。跑的是和掌機上同一份程式。</p><button id="go">開始</button></div></div>
- <div id="ls" class="pair"><button class="k" data-b="10">L2</button><button class="k" data-b="8">L1</button></div>
- <div id="side"><button class="k" id="switch" aria-pressed="false">撥桿 ↑</button></div>
- <div id="rs" class="pair"><button class="k" data-b="9">R1</button><button class="k" data-b="11">R2</button></div>
+  <div id="cover"><svg viewBox="0 0 1024 768" fill="none" aria-hidden="true"><g fill="#3d4150"><circle cx="351" cy="184" r="1.4"/><circle cx="686" cy="79" r="1"/><circle cx="860" cy="126" r="1.4"/><circle cx="616" cy="89" r="1.9"/><circle cx="239" cy="68" r="1"/><circle cx="464" cy="458" r="1"/><circle cx="266" cy="122" r="1.9"/><circle cx="454" cy="90" r="1.9"/><circle cx="146" cy="258" r="1.9"/><circle cx="662" cy="93" r="1.9"/><circle cx="619" cy="436" r="1"/><circle cx="246" cy="77" r="1.9"/><circle cx="899" cy="166" r="1.4"/><circle cx="449" cy="177" r="1.9"/><circle cx="140" cy="345" r="1.9"/><circle cx="855" cy="215" r="1"/><circle cx="615" cy="222" r="1.4"/><circle cx="119" cy="94" r="1.9"/><circle cx="81" cy="240" r="1.4"/><circle cx="716" cy="467" r="1.4"/><circle cx="496" cy="494" r="1.4"/><circle cx="326" cy="284" r="1"/><circle cx="735" cy="279" r="1"/><circle cx="608" cy="337" r="1.9"/><circle cx="526" cy="381" r="1.9"/><circle cx="479" cy="324" r="1.9"/><circle cx="94" cy="150" r="1.9"/><circle cx="448" cy="198" r="1.4"/><circle cx="175" cy="530" r="1.4"/><circle cx="60" cy="109" r="1.9"/><circle cx="606" cy="351" r="1.4"/><circle cx="731" cy="388" r="1.9"/><circle cx="528" cy="497" r="1"/><circle cx="880" cy="125" r="1.4"/></g><g stroke="#3d4150" stroke-width="1.6"><path d="M512 453A367 192 0 0 1 512 69"/><path d="M512 453A367 192 0 0 0 512 69"/><circle cx="512" cy="275" r="111" fill="#0c0d11" stroke="#262933"/></g>
+   <path fill="#a9adbd" d="M548 170A111 111 0 0 1 548 380A113 113 0 0 0 548 170"/><path class="way" pathLength="100" d="M512 453A367 192 0 0 1 512 69"/><path class="way" pathLength="100" d="M512 453A367 192 0 0 0 512 69"/></svg>
+   <b>LILITH</b><p id="note">BRICK PRO SIMULATOR</p><button id="go">START</button></div></div>
+ <div id="ls" class="pair"><button class="k" data-b="8">L1</button><button class="k" data-b="10">L2</button></div>
+ <div id="side"><button class="k" id="switch" aria-label="側邊撥桿" aria-pressed="false">SW ↑</button></div>
+ <div id="rs" class="pair"><button class="k" data-b="11">R2</button><button class="k" data-b="9">R1</button></div>
  <div class="cell" style="grid-area:pad">
-  <div id="pad" class="zone" aria-label="十字鍵"><i></i>
+  <div id="pad" class="zone" aria-label="十字鍵"><svg viewBox="0 0 100 100"><path d="M33 .5H67V33H99.5V67H67V99.5H33V67H.5V33H33z"/></svg>
   <span class="d u" data-b="0"><svg viewBox="0 0 10 10"><path d="M5 1 9 8H1z"/></svg></span><span class="d l" data-b="2"><svg viewBox="0 0 10 10"><path d="M1 5 8 1v8z"/></svg></span>
   <span class="d r" data-b="3"><svg viewBox="0 0 10 10"><path d="M9 5 2 1v8z"/></svg></span><span class="d b" data-b="1"><svg viewBox="0 0 10 10"><path d="M5 9 1 2h8z"/></svg></span></div></div>
  <div id="mid"><button class="k" data-b="14">SELECT</button><button class="k" data-b="15">START</button><button class="k" data-b="16">MENU</button></div>
  <div class="cell" style="grid-area:face">
   <div id="face" class="zone" aria-label="A B X Y"><span class="d u" data-b="6">X</span><span class="d l" data-b="7">Y</span><span class="d r" data-b="4">A</span><span class="d b" data-b="5">B</span></div></div>
  <div class="cell" style="grid-area:lk">
-  <div id="lk" class="zone stick" data-x="0" aria-label="左搖桿"><span>L</span></div></div>
+  <div id="lk" class="zone stick" data-x="0" aria-label="左搖桿"><span><svg viewBox="0 0 100 100"><path d="M64 2.4A50 50 0 0 1 64 97.6A52.5 52.5 0 0 0 64 2.4"/></svg>L</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.5"/><path d="M50 .5V5M50 95V99.5M.5 50H5M95 50H99.5"/></svg></div></div>
  <div id="low"><button class="k" data-b="17">F1</button><button class="k" data-b="18">F2</button><button class="k" data-b="12">L3</button><button class="k" data-b="13">R3</button></div>
  <div class="cell" style="grid-area:rk">
-  <div id="rk" class="zone stick" data-x="2" aria-label="右搖桿"><span>R</span></div></div>
+  <div id="rk" class="zone stick" data-x="2" aria-label="右搖桿"><span><svg viewBox="0 0 100 100"><path d="M64 2.4A50 50 0 0 1 64 97.6A52.5 52.5 0 0 0 64 2.4"/></svg>R</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.5"/><path d="M50 .5V5M50 95V99.5M.5 50H5M95 50H99.5"/></svg></div></div>
 </main>
 <section id="help" hidden>
- <h2>怎麼操作</h2>
- <p>手機上直接用手指，可以好幾指同時按。手指在十字鍵或 A B X Y 上滑動，會換到下一個鍵。橫拿手機時，控制會移到畫面兩側。</p>
+ <h2>HELP</h2>
+ <p>手機上直接用手指，可以好幾指同時按。手指在十字鍵或 A B X Y 上滑動，會換到下一個鍵。SW 是機身側邊的撥桿。橫拿手機時，控制會移到畫面兩側。</p>
  <h3>電腦鍵盤</h3>
- <table><tr><td>W A S D</td><td>十字鍵</td></tr><tr><td>I J K L</td><td>X、Y、B、A</td></tr><tr><td>T F G H</td><td>左搖桿</td></tr><tr><td>方向鍵</td><td>右搖桿</td></tr><tr><td>Q、O</td><td>L1、R1</td></tr><tr><td>E、U</td><td>L2、R2</td></tr><tr><td>1、2、Esc</td><td>SELECT、START、MENU</td></tr><tr><td>3、4</td><td>F1、F2</td></tr><tr><td>Z、M</td><td>L3、R3</td></tr></table>
+ <table><tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>十字鍵</td></tr><tr><td><kbd>I</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd></td><td>X、Y、B、A</td></tr><tr><td><kbd>T</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd></td><td>左搖桿</td></tr><tr><td>方向鍵</td><td>右搖桿</td></tr><tr><td><kbd>Q</kbd><kbd>O</kbd></td><td>L1、R1</td></tr><tr><td><kbd>E</kbd><kbd>U</kbd></td><td>L2、R2</td></tr><tr><td><kbd>1</kbd><kbd>2</kbd><kbd>Esc</kbd></td><td>SELECT、START、MENU</td></tr><tr><td><kbd>3</kbd><kbd>4</kbd></td><td>F1、F2</td></tr><tr><td><kbd>Z</kbd><kbd>M</kbd></td><td>L3、R3</td></tr></table>
  <h3>遊戲手把</h3><p>接上後按任一鍵就能用。</p>
  <h3>和實機不同的地方</h3>
- <p>聲音會比實機慢一點。沒有麥克風，所以 TAGSAM 不能錄音，請用上方的「WAV」，再到 TAGSAM 按住 L2 再按 A，從 SOUNDS 清單選。ROTA 附一首示範曲；用上方的「+ 歌曲」放自己的歌（FLAC、MP3、OGG、WAV、AIFF），檔案只留在這個瀏覽器，不會上傳。HOME 鍵沒有放上來。LOAD 顯示的是這台裝置的負載，不是 Brick Pro 的。</p>
+ <p>聲音會比實機慢一點。沒有麥克風，所以 TAGSAM 不能錄音，請用上方的「WAV」，再到 TAGSAM 按住 L2 再按 A，從 SOUNDS 清單選。ROTA 附一首示範曲；用上方的「+ SONGS」放自己的歌（FLAC、MP3、OGG、WAV、AIFF），檔案只留在這個瀏覽器，不會上傳。HOME 鍵沒有放上來。LOAD 顯示的是這台裝置的負載，不是 Brick Pro 的。</p>
  <p>iPhone 沒有聲音時，請關掉側邊的靜音開關。</p>
  <p>設定和專案存在這個瀏覽器裡，換裝置不會跟著走。</p>
  <h3>授權</h3>
- <p>APSIS 和 METONIC 是 GPL-3.0，使用 Clipper 的引擎和 CHIMERA 的人聲核心，<a href="https://github.com/anson70/lilith-packages" style="color:var(--hot)">原始碼在這裡</a>。其他程式是 Apache-2.0 和 MIT。這個頁面和 TrimUI 沒有關係。</p>
- <p><button class="k" id="back">回到掌機</button></p>
+ <p>APSIS 和 METONIC 是 GPL-3.0，使用 Clipper 的引擎和 CHIMERA 的人聲核心，<a href="https://github.com/anson70/lilith-packages" style="color:var(--lit)">原始碼在這裡</a>。其他程式是 Apache-2.0 和 MIT。這個頁面和 TrimUI 沒有關係。</p>
+ <p><button class="k" id="back">BACK</button></p>
 </section>
 <div id="say" role="status"></div>
 <script type="module" src="sim.js"></script>
