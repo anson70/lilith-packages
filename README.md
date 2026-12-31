@@ -8,7 +8,7 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 | Apsis | 0.8.3 | 24 engines, two rings of notes | [apsis-0.8.3.lcl](apsis-0.8.3.lcl) |
 | Metonic | 0.7.0 | Five tracks of loops: four engines and pads | [metonic-0.7.0.lcl](metonic-0.7.0.lcl) |
 | Sampler | 0.3.1 | WAVs on pads, chopped by themselves | [sampler-0.3.1.lcl](sampler-0.3.1.lcl) |
-| HARMONIC | 0.1.1 | A FLAC player that you hold and turn | [harmonic-0.1.1.lcl](harmonic-0.1.1.lcl) |
+| HARMONIC | 0.2.0 | A music player that you hold and turn | [harmonic-0.2.0.lcl](harmonic-0.2.0.lcl) |
 
 ## Try it in the browser
 

@@ -46,11 +46,11 @@
    "id": "harmonic",
    "kind": "lcl",
    "name": "HARMONIC",
-   "version": "0.1.1",
-   "about": "A FLAC player that you hold and turn",
-   "file": "harmonic-0.1.1.lcl",
-   "size": 4183120,
-   "sha256": "4167fab355420e70ef88fa68064dccea02f5e09e25bd1b89bf1a321acce57242"
+   "version": "0.2.0",
+   "about": "A music player that you hold and turn",
+   "file": "harmonic-0.2.0.lcl",
+   "size": 4295809,
+   "sha256": "76073ebe2594687f4c438a4b14a3810e67fa2bc9b84a657220c4e942c42db2ed"
   }
  ]
 }
