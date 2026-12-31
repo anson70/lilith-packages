@@ -15,7 +15,7 @@
  {
   "id": "tagsam",
   "label": "TAGSAM",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "order": 3,
   "was": "sampler",
   "files": {
