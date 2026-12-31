@@ -47,12 +47,12 @@
    "id": "rota",
    "kind": "lcl",
    "name": "ROTA",
-   "version": "0.8.0",
+   "version": "0.8.1",
    "about": "A music player that you hold and turn",
-   "file": "rota-0.8.0.lcl",
+   "file": "rota-0.8.1.lcl",
    "was": "harmonic",
-   "size": 4391378,
-   "sha256": "ccc3ec97cd4c55d84bb200ed04043d0965d28ec397306f42dc7b62816b48da15"
+   "size": 4409049,
+   "sha256": "2c1ce8bd96eeb49906034d1c20459733e7a74e76b236ee88b43bf39e65afbf2a"
   }
  ]
 }
