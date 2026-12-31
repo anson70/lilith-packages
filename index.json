@@ -5,11 +5,11 @@
    "id": "lilith",
    "kind": "app",
    "name": "LILITH",
-   "version": "12",
+   "version": "13",
    "about": "The platform itself",
-   "file": "Lilith-muOS-brickpro-12.muxapp",
-   "size": 2556040,
-   "sha256": "3defb937333d0c919e157d24067bab14bce48165a327d67b246dadce838773c8"
+   "file": "Lilith-muOS-brickpro-13.muxapp",
+   "size": 2558319,
+   "sha256": "940c6b690a5120bcd4e668b34bc4da8f470086ec72d24482ea409aa776cbee03"
   },
   {
    "id": "apsis",

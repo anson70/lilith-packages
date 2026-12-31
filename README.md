@@ -4,7 +4,7 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 
 | | Version | | File |
 |---|---|---|---|
-| LILITH | 12 | The platform itself | [Lilith-muOS-brickpro-12.muxapp](Lilith-muOS-brickpro-12.muxapp) |
+| LILITH | 13 | The platform itself | [Lilith-muOS-brickpro-13.muxapp](Lilith-muOS-brickpro-13.muxapp) |
 | APSIS | 0.9.4 | 24 engines, two rings of notes | [apsis-0.9.4.lcl](apsis-0.9.4.lcl) |
 | METONIC | 0.7.9 | Five tracks of loops: four engines and pads | [metonic-0.7.9.lcl](metonic-0.7.9.lcl) |
 | TAGSAM | 0.3.1 | Get a sound, cut it by ear, play the pieces | [tagsam-0.3.1.lcl](tagsam-0.3.1.lcl) |
@@ -17,7 +17,7 @@ works too. Settings stay in your browser.
 
 ## Install
 
-1. Copy [Lilith-muOS-brickpro-12.muxapp](Lilith-muOS-brickpro-12.muxapp) to the folder `ARCHIVE` of the card and install it with the Archive Manager of MustardOS.
+1. Copy [Lilith-muOS-brickpro-13.muxapp](Lilith-muOS-brickpro-13.muxapp) to the folder `ARCHIVE` of the card and install it with the Archive Manager of MustardOS.
 2. Start Lilith from Applications and press **X**. The page GET lists what can be loaded over Wi-Fi; **A** loads it.
 
 Later versions, of Lilith too, come through the same page. Settings, sounds and projects stay. Every file is checked against
