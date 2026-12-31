@@ -79,7 +79,7 @@ async function assets(app) {
 let run = null, sound = null, wanted = false;                /* run: {x: exports, ended} */
 async function start(app) {
   await assets(app);
-  const wasi = new WASI([app], [`LILITH_DATA=/data/${app}`, `LILITH_ASSETS=/assets/${app}`, 'LILITH_SAMPLES=/samples', 'HARMONIC_MUSIC=/music'],
+  const wasi = new WASI([app], [`LILITH_DATA=/data/${app}`, `LILITH_ASSETS=/assets/${app}`, 'LILITH_SAMPLES=/samples', 'HARMONIC_MUSIC=/music', 'HARMONIC_LISTS=/data/harmonic/lists'],
     [new OpenFile(new File([])), ConsoleStdout.lineBuffered((t) => console.log(t)), ConsoleStdout.lineBuffered((t) => console.info(t)), root], { debug: false });
   const io = { ...wasi.wasiImport };
   for (const n of ['fd_write', 'path_rename', 'path_unlink_file', 'path_create_directory']) { const f = io[n]; io[n] = (...a) => { if (n !== 'fd_write' || a[0] > 2) dirty = true; return f(...a); }; }

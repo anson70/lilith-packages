@@ -26,13 +26,13 @@
  {
   "id": "harmonic",
   "label": "HARMONIC",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "order": 4,
   "files": {
    "label": "+ 歌曲",
    "accept": ".flac,.mp3,.ogg,.oga,.wav,.aif,.aiff,audio/*",
    "to": "music",
-   "said": "到 FILES 按 B 回上一層，選 MUSIC。"
+   "said": "按 F2 打開 MNEME 就有。"
   }
  }
 ]
