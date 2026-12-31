@@ -8,7 +8,7 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 | APSIS | 0.9.3 | 24 engines, two rings of notes | [apsis-0.9.3.lcl](apsis-0.9.3.lcl) |
 | METONIC | 0.7.6 | Five tracks of loops: four engines and pads | [metonic-0.7.6.lcl](metonic-0.7.6.lcl) |
 | TAGSAM | 0.1.3 | Get a sound, cut it by ear, play the pieces | [tagsam-0.1.3.lcl](tagsam-0.1.3.lcl) |
-| ROTA | 0.6.0 | A music player that you hold and turn | [rota-0.6.0.lcl](rota-0.6.0.lcl) |
+| ROTA | 0.7.0 | A music player that you hold and turn | [rota-0.7.0.lcl](rota-0.7.0.lcl) |
 
 ## Try it in the browser
 
