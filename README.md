@@ -5,8 +5,8 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 | | Version | | File |
 |---|---|---|---|
 | LILITH | 13 | The platform itself | [Lilith-muOS-brickpro-13.muxapp](Lilith-muOS-brickpro-13.muxapp) |
-| APSIS | 0.11.3 | 26 engines, two rings of notes | [apsis-0.11.3.lcl](apsis-0.11.3.lcl) |
-| METONIC | 0.9.3 | Five tracks of loops: four engines and pads | [metonic-0.9.3.lcl](metonic-0.9.3.lcl) |
+| APSIS | 0.11.4 | 26 engines, two rings of notes | [apsis-0.11.4.lcl](apsis-0.11.4.lcl) |
+| METONIC | 0.9.4 | Five tracks of loops: four engines and pads | [metonic-0.9.4.lcl](metonic-0.9.4.lcl) |
 | TAGSAM | 0.10.0 | Get a sound, cut it by ear, play the pieces, loop them | [tagsam-0.10.0.lcl](tagsam-0.10.0.lcl) |
 | ROTA | 0.11.0 | A music player that you hold and turn | [rota-0.11.0.lcl](rota-0.11.0.lcl) |
 | MALLEUS | 0.1.1 | A drum machine whose eight drums are bones | [malleus-0.1.1.lcl](malleus-0.1.1.lcl) |
@@ -29,7 +29,7 @@ A `.lcl` can also be copied to `ROMS/Lilith` by hand.
 ## Licences and source
 
 * APSIS and METONIC are GPL-3.0-only. METONIC plays APSIS's engines. APSIS stands on Clipper's engines (GPL-3.0-only, with parts under other licences) and the vocal core of
-  CHIMERA (MIT). The complete source of both, with the scripts that build it for the device and for the browser, is [apsis-0.11.3-source.zip](apsis-0.11.3-source.zip).
+  CHIMERA (MIT). The complete source of both, with the scripts that build it for the device and for the browser, is [apsis-0.11.4-source.zip](apsis-0.11.4-source.zip).
 * Lilith's launcher is GPL-3.0-or-later.
 * The browser version uses [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) (MIT or Apache-2.0).
 * TAGSAM and the shared code are Apache-2.0 and MIT.
