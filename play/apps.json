@@ -28,7 +28,7 @@
  {
   "id": "rota",
   "label": "ROTA",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "order": 4,
   "was": "harmonic",
   "files": {
