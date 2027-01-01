@@ -58,11 +58,11 @@
    "id": "malleus",
    "kind": "lcl",
    "name": "MALLEUS",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "about": "A drum machine whose eight drums are bones",
-   "file": "malleus-0.1.0.lcl",
-   "size": 271941,
-   "sha256": "39ed5f8020dc9f6252825e0b07fdd624afac2889407356ef5683c8f0058ea18c"
+   "file": "malleus-0.1.1.lcl",
+   "size": 246892,
+   "sha256": "1844a2e76367215da17acb10cc3349089a2872b5451e3e5b55b61e0d07bfbb07"
   }
  ]
 }
