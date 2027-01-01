@@ -9,6 +9,7 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 | METONIC | 0.9.3 | Five tracks of loops: four engines and pads | [metonic-0.9.3.lcl](metonic-0.9.3.lcl) |
 | TAGSAM | 0.8.1 | Get a sound, cut it by ear, play the pieces, loop them | [tagsam-0.8.1.lcl](tagsam-0.8.1.lcl) |
 | ROTA | 0.8.5 | A music player that you hold and turn | [rota-0.8.5.lcl](rota-0.8.5.lcl) |
+| MALLEUS | 0.1.0 | A drum machine whose eight drums are bones | [malleus-0.1.0.lcl](malleus-0.1.0.lcl) |
 
 ## Try it in the browser
 
@@ -33,5 +34,6 @@ A `.lcl` can also be copied to `ROMS/Lilith` by hand.
 * The browser version uses [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) (MIT or Apache-2.0).
 * TAGSAM and the shared code are Apache-2.0 and MIT.
 * ROTA is Apache-2.0, with dr_libs and stb (public domain or MIT) and parts of Noto Sans (OFL-1.1).
+* MALLEUS is Apache-2.0, with letters of Cinzel and Barlow Condensed (OFL-1.1). Its acoustic drums were measured on recordings of the Versilian Community Sample Library (CC0).
 
 The licence texts are in `licenses/` and inside every package.

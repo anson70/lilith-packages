@@ -53,6 +53,16 @@
    "was": "harmonic",
    "size": 4409751,
    "sha256": "2b905f8a72758e728cbd8d17758a886e6b07641bbd93945aa5a6892458737ecd"
+  },
+  {
+   "id": "malleus",
+   "kind": "lcl",
+   "name": "MALLEUS",
+   "version": "0.1.0",
+   "about": "A drum machine whose eight drums are bones",
+   "file": "malleus-0.1.0.lcl",
+   "size": 271941,
+   "sha256": "39ed5f8020dc9f6252825e0b07fdd624afac2889407356ef5683c8f0058ea18c"
   }
  ]
 }

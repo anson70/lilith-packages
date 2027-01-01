@@ -37,5 +37,11 @@
    "to": "music",
    "said": "按 F2 打開 ARCHIVE 就有。"
   }
+ },
+ {
+  "id": "malleus",
+  "label": "MALLEUS",
+  "version": "0.1.0",
+  "order": 5
  }
 ]
