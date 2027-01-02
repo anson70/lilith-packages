@@ -47,12 +47,12 @@
    "id": "rota",
    "kind": "lcl",
    "name": "ROTA",
-   "version": "0.12.0",
+   "version": "0.12.1",
    "about": "A music player that you hold and turn",
-   "file": "rota-0.12.0.lcl",
+   "file": "rota-0.12.1.lcl",
    "was": "harmonic",
-   "size": 4455116,
-   "sha256": "0c2c2a8993352a5ba767dfd66ffe3852419066affd9bb9333d65752e4c207948"
+   "size": 4455117,
+   "sha256": "9e9104936467e9ab346b34bb6783cda77f2a706c1d341afb40e81ef662670bb1"
   },
   {
    "id": "malleus",
