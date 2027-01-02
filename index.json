@@ -15,22 +15,22 @@
    "id": "apsis",
    "kind": "lcl",
    "name": "APSIS",
-   "version": "0.11.4",
+   "version": "0.11.5",
    "about": "26 engines, two rings of notes",
-   "file": "apsis-0.11.4.lcl",
-   "size": 856723,
-   "sha256": "6808b682482a116ba4737c28c727ae000d8754b3ff9c3b101c1e931aabc77525"
+   "file": "apsis-0.11.5.lcl",
+   "size": 855246,
+   "sha256": "83e6fa1863b93f574c07a8b09b842c567bb20a0995d8b88f5bd0a97602717fa2"
   },
   {
    "id": "metonic",
    "kind": "lcl",
    "name": "METONIC",
-   "version": "0.9.4",
+   "version": "0.9.5",
    "about": "Five tracks of loops: four engines and pads",
-   "file": "metonic-0.9.4.lcl",
+   "file": "metonic-0.9.5.lcl",
    "was": "orrery",
-   "size": 4420771,
-   "sha256": "0a8515900b8b9811aa992f4bf04a528901d9d29dba43e2d8cde746a752c1aba8"
+   "size": 4419262,
+   "sha256": "c7aa2d06563df7d9af5f2456f33d1994d2c20ebfe33ef44e35519ca6e5b666b2"
   },
   {
    "id": "tagsam",
