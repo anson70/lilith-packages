@@ -4,7 +4,7 @@ Music tools for the TrimUI Brick Pro with MustardOS (muOS). Unofficial; not made
 
 | | Version | | File |
 |---|---|---|---|
-| LILITH | 13 | The platform itself | [Lilith-muOS-brickpro-13.muxapp](Lilith-muOS-brickpro-13.muxapp) |
+| LILITH | 14 | The platform itself | [Lilith-muOS-brickpro-14.muxapp](Lilith-muOS-brickpro-14.muxapp) |
 | APSIS | 0.12.0 | 26 engines, two rings of notes | [apsis-0.12.0.lcl](apsis-0.12.0.lcl) |
 | METONIC | 0.10.0 | Five tracks of loops: four engines and pads | [metonic-0.10.0.lcl](metonic-0.10.0.lcl) |
 | TAGSAM | 0.10.0 | Get a sound, cut it by ear, play the pieces, loop them | [tagsam-0.10.0.lcl](tagsam-0.10.0.lcl) |
@@ -18,11 +18,13 @@ works too. Settings stay in your browser.
 
 ## Install
 
-1. Copy [Lilith-muOS-brickpro-13.muxapp](Lilith-muOS-brickpro-13.muxapp) to the folder `ARCHIVE` of the card and install it with the Archive Manager of MustardOS.
-2. Start Lilith from Applications and press **X**. The page GET lists what can be loaded over Wi-Fi; **A** loads it.
+1. Copy [Lilith-muOS-brickpro-14.muxapp](Lilith-muOS-brickpro-14.muxapp) to the folder `ARCHIVE` of the card and install it with the Archive Manager of MustardOS.
+2. Start Lilith from Applications with Wi-Fi on. What is not on the card yet stands in a broken circle; **A** loads it.
 
-Later versions, of Lilith too, come through the same page. Settings, sounds and projects stay. Every file is checked against
-its size and SHA-256 in `index.json` before it replaces the old one. The device only downloads, and only while GET is open.
+Later versions, of Lilith too, show as a lit arc: **Y** updates one, **X** all. **START** chooses AUTO OFF, AUTO CHECK (looks at
+every start) or AUTO UPDATE (also loads them). Settings, sounds and projects stay. Every file is checked against
+its size and SHA-256 in `index.json` before it replaces the old one. The device only downloads, and with
+AUTO OFF it asks for nothing until a button is pressed.
 
 A `.lcl` can also be copied to `ROMS/Lilith` by hand.
 
